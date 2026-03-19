@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Criar conta — FlashFind</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FlashFind</div>
+    <nav>
+      <a href="{{ url_for('index') }}">Início</a>
+      <a href="{{ url_for('do_login') }}">Entrar</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <section class="card auth-card">
+      <h2>Criar conta</h2>
+      <form id="signupForm" onsubmit="return onCadastro(event)">
+        <label>
+          Nome completo
+          <input id="name" type="text" required placeholder="Seu nome">
+        </label>
+        <label>
+          Email
+          <input id="email" type="email" required placeholder="seu@exemplo.com">
+        </label>
+        <label>
+          Senha
+          <input id="password" type="password" minlength="6" required placeholder="••••••••">
+        </label>
+        <label>
+          Confirmar senha
+          <input id="password2" type="password" minlength="6" required placeholder="••••••••">
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn">Criar conta</button>
+        </div>
+
+        <p class="small">Já tem conta? <a href="{{ url_for('do_login') }}">Entrar</a></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>FlashFind</small>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html> 

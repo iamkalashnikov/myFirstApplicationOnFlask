@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémons</title>
+  <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">FlashFind</div>
+    <nav>
+      <a href="{{ url_for('index') }}">Início</a>
+      <a href="#" id="logoutBtn" class="btn-outline">Sair</a>
+    </nav>
+  </header>
+
+  <main class="center">
+    <h2>Pokédex</h2>
+    <input type="text" id="buscarPokemon" placeholder="Buscar Pokémon por nome..." style="padding:10px; width:60%; max-width:300px; margin-bottom:10px;">
+<button id="btnBuscar" class="btn">Buscar</button>
+<br>
+<button id="btnFavoritos" class="btn-outline">Ver Favoritos</button>
+
+    <div id="pokemonContainer" class="grid"></div>
+
+    <div class="paginacao">
+      <button id="anterior" class="btn-outline" disabled>Anterior</button>
+      <button id="proximo" class="btn">Próximo</button>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+  <script src="{{ url_for('static', filename='pokemons.js') }}"></script>
+</body>
+</html>
